@@ -1,0 +1,83 @@
+/* style.css — the Starlight Prospector interface: dark starfield chrome,
+   gold accents, dense readable HUD. No external fonts or images. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #03040a; color: #e8eefc;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#wrap { position: relative; width: 1280px; max-width: 100vw; margin: 0 auto; }
+#game { display: block; width: 100%; height: auto; background: #05070f;
+  touch-action: none; }
+#hud { position: absolute; top: 0; left: 0; right: 0; display: flex;
+  flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px;
+  background: linear-gradient(rgba(5,8,18,0.92), rgba(5,8,18,0.55) 80%, transparent);
+  font-size: 14px; align-items: center; pointer-events: none; }
+.hud-group { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.hud-strong { color: #ffd76a; font-weight: 800; letter-spacing: 1px; }
+.res b { color: #fff; }
+.bar { display: inline-block; width: 52px; height: 7px; background: #22304d;
+  border-radius: 4px; margin-left: 5px; vertical-align: middle; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #7ec8e3; width: 80%; }
+#hud-fuel-bar { background: #ffb84d; }
+#hud-ore-bar { background: #c98f2e; }
+#hud-shield-bar { background: #7ec8e3; }
+#hud-hull-bar { background: #7dff9a; }
+#hud-survey { color: #9fb8d8; font-size: 12px; }
+#log-ticker { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 12px;
+  background: rgba(5,8,18,0.85); font-size: 13px; color: #cfe4ff;
+  border-top: 1px solid #22304d; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; pointer-events: none; }
+#toast { position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
+  background: #ffd76a; color: #1a1200; font-weight: 800; font-size: 17px;
+  padding: 10px 22px; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  z-index: 30; text-align: center; }
+#top-btns { position: absolute; top: 52px; right: 10px; display: flex; gap: 6px; z-index: 20; }
+#top-btns button, #btn-start { background: #16233d; color: #fff; border: 1px solid #3a5a8a;
+  border-radius: 6px; padding: 7px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+#top-btns button:hover, #btn-start:hover { background: #22375e; }
+#btn-start { position: absolute; left: 50%; top: 640px; transform: translateX(-50%);
+  font-size: 20px; padding: 13px 30px; background: #b8860b; border-color: #ffd76a; z-index: 25; }
+#touch-ui { position: absolute; left: 0; right: 0; bottom: 40px; display: flex;
+  justify-content: space-between; padding: 0 16px; pointer-events: none; z-index: 15; }
+#joy { width: 110px; height: 110px; border-radius: 50%; background: rgba(126,200,227,0.15);
+  border: 2px solid rgba(126,200,227,0.5); position: relative; pointer-events: auto; }
+#joy-knob { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,215,106,0.85);
+  position: absolute; left: 31px; top: 31px; }
+#touch-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; pointer-events: auto; }
+#touch-btns button { background: rgba(22,35,61,0.9); color: #fff; border: 1px solid #3a5a8a;
+  border-radius: 8px; padding: 12px 10px; font-size: 14px; font-weight: 700; }
+#surface-bar { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 15; }
+#surface-bar button { background: #b8860b; color: #fff; border: 1px solid #ffd76a;
+  border-radius: 8px; padding: 12px 18px; font-size: 15px; font-weight: 800; cursor: pointer; }
+.panel { position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+  width: min(1060px, 94%); max-height: 620px; overflow-y: auto; z-index: 40;
+  background: rgba(8,14,28,0.97); border: 1px solid #3a5a8a; border-radius: 10px;
+  padding: 16px 20px; }
+.panel h2 { margin: 0 0 8px; color: #ffd76a; letter-spacing: 1px; }
+.panel .section { margin: 12px 0; padding: 10px; background: rgba(255,255,255,0.04);
+  border: 1px solid #22304d; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+.panel .row { display: flex; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.panel .row:last-child { border-bottom: none; }
+.panel button { background: #1d4d2e; color: #fff; border: 1px solid #4caf6d;
+  border-radius: 6px; padding: 6px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.panel button:hover { background: #2a6b40; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.btnrow button { background: #16233d; border-color: #3a5a8a; }
+.close { background: #5c1a1a !important; border-color: #ff8a8a !important; margin-top: 10px; }
+.logline { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+.logline .sol { color: #ffd76a; font-weight: 700; margin-right: 8px; }
+.logline.discovery { color: #a5f2e8; }
+.logline.trade { color: #ffe9a8; }
+.logline.mission { color: #e9d5ff; }
+.logline.medal { color: #ffd76a; font-weight: 700; }
+.logline.event { color: #ff9a9a; }
+#help { text-align: center; color: #7d93b5; font-size: 12px; padding: 8px;
+  background: #05070f; }
+@media (max-width: 700px) {
+  #hud { font-size: 11px; gap: 2px 8px; padding: 6px 8px; }
+  .bar { width: 30px; }
+  #top-btns { top: auto; bottom: 190px; right: 6px; flex-direction: column; }
+  #top-btns button { font-size: 11px; padding: 5px 7px; }
+  #btn-start { top: 600px; font-size: 16px; }
+  .panel { top: 30px; max-height: 78vh; }
+}

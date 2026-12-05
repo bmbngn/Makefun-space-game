@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Starlight Prospector — explore 6 systems, mine, trade, survey</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div class="hud-group">
+      <span id="hud-ship" class="hud-strong">DARTWING</span>
+      <span id="hud-system">AURELIA</span>
+      <span id="hud-sol">SOL 1</span>
+    </div>
+    <div class="hud-group">
+      <span class="res">💰 <b id="hud-credits">120 cr</b></span>
+      <span class="res">⛽ <b id="hud-fuel">80/100 fuel</b><span class="bar"><i id="hud-fuel-bar"></i></span></span>
+      <span class="res">⛏️ <b id="hud-ore">0/40 ore</b><span class="bar"><i id="hud-ore-bar"></i></span></span>
+      <span class="res">📡 <b id="hud-data">0 data</b></span>
+      <span class="res">🛡️ <b id="hud-shields">50/50 shields</b><span class="bar"><i id="hud-shield-bar"></i></span></span>
+      <span class="res">🔧 <b id="hud-hull">100% hull</b><span class="bar"><i id="hud-hull-bar"></i></span></span>
+    </div>
+    <div class="hud-group"><span id="hud-survey">0/24 planets · 0/6 systems · 0/6 anomalies</span></div>
+  </div>
+  <div id="log-ticker">STARLIGHT PROSPECTOR — captain's journal opened. Sol 1, Aurelia system.</div>
+  <div id="toast" style="display:none"></div>
+
+  <div id="top-btns">
+    <button id="btn-map">🗺️ STAR MAP (M)</button>
+    <button id="btn-log">📖 LOG (L)</button>
+    <button id="btn-sound">🔇 SOUND OFF</button>
+    <button id="btn-save">💾 SAVE</button>
+  </div>
+  <button id="btn-start">▶ START PROSPECTING</button>
+
+  <div id="touch-ui" style="display:none">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div id="touch-btns">
+      <button id="btn-thrust">▲ THRUST</button>
+      <button id="btn-fire">🔥 FIRE</button>
+      <button id="btn-scan">📡 SCAN</button>
+      <button id="btn-act">✦ ACT (E)</button>
+    </div>
+  </div>
+  <div id="surface-bar" style="display:none">
+    <button id="btn-mine">⛏️ MINE VEIN (E)</button>
+    <button id="btn-liftoff">🚀 LIFT OFF (X)</button>
+  </div>
+
+  <div id="panel-station" class="panel" style="display:none">
+    <h2 id="st-name">Station</h2>
+    <p id="st-prices"></p>
+    <div id="st-trade" class="btnrow"></div>
+    <div id="st-missions" class="section"></div>
+    <div id="st-ships" class="section"></div>
+    <div id="st-upgrades" class="section"></div>
+    <button id="btn-close-station" class="close">✕ UNDOCK (back to flight)</button>
+  </div>
+
+  <div id="panel-log" class="panel" style="display:none">
+    <h2>📖 CAPTAIN'S LOG &amp; MEDALS</h2>
+    <p id="log-stats"></p>
+    <div id="medal-list" class="section"></div>
+    <div id="log-list" class="section"></div>
+    <button id="btn-close-log" class="close">✕ CLOSE (L)</button>
+  </div>
+
+  <div id="help">WASD / arrows thrust · Space brake · E land / dock / mine · Q scan · F fire · M star map · L log · R rescue when out of fuel</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
